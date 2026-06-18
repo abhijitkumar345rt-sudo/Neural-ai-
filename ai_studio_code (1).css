@@ -1,0 +1,48 @@
+.glass-card {
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 20px;
+}
+
+.input-field {
+    width: 100%;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 15px;
+    border-radius: 12px;
+    outline: none;
+    color: white;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #7c3aed, #2563eb);
+    transition: 0.3s;
+}
+
+.tool-card {
+    background: rgba(255, 255, 255, 0.03);
+    padding: 25px 15px;
+    border-radius: 20px;
+    text-align: center;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    cursor: pointer;
+}
+
+.tool-card i { font-size: 24px; margin-bottom: 10px; display: block; }
+
+.user-msg {
+    background: #7c3aed;
+    padding: 12px 16px;
+    border-radius: 15px 15px 0 15px;
+    margin-left: auto;
+    max-width: 80%;
+}
+
+.ai-msg {
+    background: rgba(255, 255, 255, 0.05);
+    padding: 12px 16px;
+    border-radius: 15px 15px 15px 0;
+    max-width: 90%;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}

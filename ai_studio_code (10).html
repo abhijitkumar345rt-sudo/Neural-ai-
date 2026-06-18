@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Neural Admin</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-black text-white p-8">
+    <h1 class="text-3xl font-bold mb-8 text-purple-500">Neural AI Control Center</h1>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <!-- API Keys -->
+        <div class="glass-card p-6">
+            <h2 class="text-xl font-bold mb-4">API Configuration</h2>
+            <label class="block text-xs text-zinc-500 mb-1">Gemini Pro Key</label>
+            <input type="password" id="gemini-key" class="input-field mb-4">
+            
+            <label class="block text-xs text-zinc-500 mb-1">Razorpay Key ID</label>
+            <input type="text" id="rzp-key" class="input-field mb-6">
+            
+            <button id="save-settings" class="bg-blue-600 px-8 py-3 rounded-lg font-bold">Save All Keys</button>
+        </div>
+
+        <!-- Stats -->
+        <div class="glass-card p-6 text-center flex flex-col justify-center">
+            <h2 class="text-zinc-400">Total Revenue</h2>
+            <h3 class="text-5xl font-bold text-green-500">₹<span id="revenue">0</span></h3>
+        </div>
+    </div>
+
+    <script type="module">
+        import { db, doc, getDoc, setDoc } from "./firebase-config.js";
+
+        // Load existing
+        const snap = await getDoc(doc(db, "app_settings", "config"));
+        if(snap.exists()) {
+            document.getElementById('gemini-key').value = snap.data().geminiKey || "";
+            document.getElementById('rzp-key').value = snap.data().razorpayKeyId || "";
+        }
+
+        document.getElementById('save-settings').onclick = async () => {
+            await setDoc(doc(db, "app_settings", "config"), {
+                geminiKey: document.getElementById('gemini-key').value,
+                razorpayKeyId: document.getElementById('rzp-key').value
+            });
+            alert("Keys Updated Globally!");
+        };
+    </script>
+</body>
+</html>
